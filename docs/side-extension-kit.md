@@ -46,7 +46,9 @@ With the far end closed straight across between the two farthest long-side posts
 
 ![The bladed tool holder bolted to the outside of a side extension post, and the tool battery holder bolted on outside it, in orange, against the kit on the cart in grey](../media/side-extensions-stacked-assembled.png)
 
-With the kit fitted, every cutout holds a post, so the other accessories bolt to the posts instead. Each post has two M5 holes through it above the rim, with nut pockets on the inside face. The bladed tool holder, tool battery holder, tie-down block and pole tool holder have the same two holes through their keys, counterbored for the bolt heads. An accessory bolts flat to the outside face of any post. A second can bolt on outside the first, through the same holes. The render shows the bladed tool holder on the middle post of one long side, with the battery holder bolted on outside it.
+With the kit fitted, every cutout holds a post, so the other accessories bolt to the posts instead. Each post has two M5 holes through it above the rim, with nut pockets on the inside face. The bladed tool holder, tool battery holder, tie-down block and pole tool holder have the same two holes through their keys, counterbored for the bolt heads. An accessory bolts flat to the outside face of any post, or the inside face for the [tie-down block](tie-down-block.md#bolting-it-to-a-post). A second can bolt on outside the first, through the same holes. The render shows the bladed tool holder on the middle post of one long side, with the battery holder bolted on outside it.
+
+To skip the bolts, print the post and its accessories together as a [one-piece stack](one-piece-stack.md).
 
 The bolts only clamp. What lines the parts up is a shallow rectangular boss with 45° sides around the bolt holes, standing 3 mm proud of the post's outside face. Each accessory's key has a matching pocket in both broad faces, and the inside one drops over the boss. The 45° sides centre the key as it goes on and hold it in line, up and down, along the rim and in rotation, whatever the slack in the bolt holes. A key has to fit the cart's cutout, so it can't carry a boss of its own for a second accessory to locate on. Between two keys, a separate printed [stack locator](#stack-locator), two bosses back to back, sits in the pockets of both.
 
@@ -71,7 +73,7 @@ The bolt lengths land with the nut pulled down onto the floor of its 8 mm pocket
 
 - **Tool battery holder:** outermost, rails out. Nothing can go over the battery's face, so with the bladed tool holder the order is post, bladed tool holder, battery holder.
 - **Bladed tool holder under the battery holder:** the blade passes 8 mm inside the battery holder's back, so the handle has to sit more than 46 mm along the rim from the middle of the stack, past the ends of the EGO rails.
-- **Tie-down block:** a strap point above the raised walls, for holding a load down over them.
+- **Tie-down block:** on the inside of the post, in the cart, with its stand raised for a strap point above the raised walls. The post would block its holes otherwise: it needs a stand of at least the extension less 68.5 mm, 85 mm for the default 150 mm extension. See [Bolting it to a post](tie-down-block.md#bolting-it-to-a-post).
 - **Pole tool holder:** outermost, with its stand raised. Its clip is wider than its key, so it has to sit above the post's top: a stand of at least the extension less 68.5 mm, 85 mm for the default 150 mm extension. A pair on neighbouring posts carries a pole along the top of the raised walls. See [Bolting it to a post](pole-holder.md#bolting-it-to-a-post).
 - **Mounting plate:** doesn't stack on a post: it hangs over the rim from its own cutout. Its plate can carry a registration boss and bolt holes of its own, though, so an accessory can bolt to it instead: see [Mounting plate](mounting-plate.md#bolting-an-accessory-to-it).
 

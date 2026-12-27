@@ -5,7 +5,8 @@
  * With the side extension kit fitted, every cutout holds a post, so an
  * accessory can't drop into one. Instead it bolts flat to the outside face of
  * a post through two M5 bolts in its key, and a second accessory can bolt on
- * outside the first through the same holes with longer bolts.
+ * outside the first through the same holes with longer bolts. The tie-down block
+ * goes on the inside face instead, on the same holes, with the load.
  *
  * Bolts. The holes run across the rim (X), on the key's centreline (y = 0),
  * one above the other. Two bolts rather than one, so the accessory can't turn

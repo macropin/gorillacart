@@ -20,7 +20,24 @@ The block is held in by friction fit alone. Pinning or bolting it would mean dri
 
 The head is flush with the key across the rim, so it doesn't overhang the rim's inner or outer edge.
 
-With the side extension kit fitted, bolt the key to the outside of a post instead, through the two holes in it, for a strap point above the raised walls. See [Stacking accessories](side-extension-kit.md#stacking-accessories).
+### Bolting it to a post
+
+With the side extension kit fitted, bolt the key to the inside of a post, for a strap point above the raised walls. The other [stacking accessories](side-extension-kit.md#stacking-accessories) go on the outside; this one goes in the cart, with the load.
+
+Turn the block so its counterbores face into the cart, and hold it against the post's inside face with its bottom 5 mm above the rim, so the holes line up. Push two M5 × 45 cap screws through from inside, and put a washer and nut on each outside the post. With an accessory on the outside of the post too, use M5 × 55, with the nuts in its counterbores. The boss is on the post's other face, so the bolts alone line the block up.
+
+The post stands right beside the key, so the block needs a stand to lift its holes or slits over the post's top. Without one, the post blocks them. A bolted-on key starts 5 mm up the post, so the head clears the top once `standHeight`, **Height above the rim** in the [STL generator](https://macropin.github.io/gorillacart/#tie-down-block?standHeight=85), is at least the post's extension less 68.5 mm:
+
+| Extension | Least stand height | Suggested |
+|---|---|---|
+| 150 mm, the kit's default | 81.5 mm | 85 mm, 3.5 mm clear of the post's top |
+| Any | Extension − 68.5 mm | A few mm more |
+
+The default is no stand, for a cutout, so print a separate block for a post. An accessory on the outside of the post can stand taller than the block: the post's thickness leaves 19.2 mm between them for the strap.
+
+A strap pulls harder on the key the higher the head stands. The block hasn't been load-tested on a stand, so keep it to light loads.
+
+Or print it as one part with a post or the bladed tool holder, with no bolts: see [One-piece stack](one-piece-stack.md). It goes inside the cart there too, but stands off the post instead of over it, so it sits lower.
 
 ## Dimensions
 
@@ -30,6 +47,7 @@ With the side extension kit fitted, bolt the key to the outside of a post instea
 |---|---|
 | Insert | 19.2 × 51.0 mm key, bottom 63.5 mm into the cutout |
 | Head | Trapezoid standing on the rim: 72 mm along the rim at the base, 56 mm at the top, 40 mm high; top corners rounded at 6 mm |
+| Stand | None by default, so the head rests on the rim. Up to 185 mm of the key's section between the rim and the head, to [bolt it to a post](#bolting-it-to-a-post) |
 | Shoulders | 10.5 mm of the head's base overhangs the cutout at each end and rests on the rim |
 | Thickness | 19.2 mm across the rim, flush with the key on both faces |
 | Holes | Two Ø20 mm through the head across the rim, 28 mm apart, centred 20 mm above the rim |
@@ -37,5 +55,5 @@ With the side extension kit fitted, bolt the key to the outside of a post instea
 | Slits, in place of the holes | One or two through the head across the rim, each a 28 × 6 mm stadium long along the rim, for 25 mm webbing. A single slit is centred 20 mm above the rim; a pair sits either side of that, 8 mm of head between them. Set with `openings` in the source, or in the STL generator |
 | Edges | 1 mm chamfer on every edge of both broad faces above the rim, hole and slit mouths included, so straps don't wear on a sharp edge |
 | Bolt holes | Two Ø5.5 mm through the key across the rim, on its centreline, 15 and 45 mm above its bottom. A Ø9.5 × 5.5 mm counterbore on one face for the cap heads. Teardrops, pointing up, though printed flat they stand upright |
-| Registration pockets | One in each broad face of the key, around the bolt holes: 18.3 × 52.3 mm at the face, 3.3 mm deep with 45° sides, centred 30 mm above the bottom of the key. The inside one drops over a post's boss, or either takes a [stack locator](side-extension-kit.md#stack-locator) |
+| Registration pockets | One in each broad face of the key, around the bolt holes: 18.3 × 52.3 mm at the face, 3.3 mm deep with 45° sides, centred 30 mm above the bottom of the key. Either drops over a [mounting plate's boss](mounting-plate.md#bolting-an-accessory-to-it). On a post, the block goes on the other side from the boss |
 | Overall | 19.2 (X) × 72 (Y) × 103.5 (Z) mm; head top 40 mm above the rim |

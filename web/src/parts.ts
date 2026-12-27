@@ -7,6 +7,7 @@ import * as bladedToolHolder from '../../src/bladed-tool-holder.brep.js';
 import * as cornerPanelLeft from '../../src/corner-panel-left.brep.js';
 import * as cornerPanelRight from '../../src/corner-panel-right.brep.js';
 import * as mountingPlate from '../../src/mounting-plate.brep.js';
+import * as onePieceStack from '../../src/one-piece-stack.brep.js';
 import type { ParamSpec } from '../../src/params.js';
 import * as poleHolder from '../../src/pole-holder.brep.js';
 import * as sideExtension from '../../src/side-extension.brep.js';
@@ -58,4 +59,5 @@ export const parts: Record<string, PartModule> = {
   'bladed-tool-holder': widen(bladedToolHolder),
   'tool-battery-holder': widen(toolBatteryHolder),
   'mounting-plate': widen(mountingPlate),
+  'one-piece-stack': widen(onePieceStack),
 };

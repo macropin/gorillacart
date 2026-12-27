@@ -5,8 +5,8 @@
  *
  * Each arc is given by its centre and end points and the way it turns, so arcs
  * that meet tangentially join exactly, with no boolean between them. The same
- * outline gives the brepjs drawing, its area by Green's theorem, and the volume
- * an end-face chamfer takes from it.
+ * outline gives the brepjs drawing, its area by Green's theorem, the volume an
+ * end-face chamfer takes from it, and how far it reaches in any direction.
  */
 import { draw, type Drawing } from 'brepjs';
 
@@ -109,6 +109,24 @@ export class Outline {
       else length += Math.abs(s.sweep) * (s.r - (Math.sign(s.sweep) * c) / 3);
     }
     return (c ** 2 / 2) * length;
+  }
+
+  /** The furthest it goes from the origin along `direction`, a unit vector. */
+  reach(direction: Point): number {
+    const along = (p: Point) => p[0] * direction[0] + p[1] * direction[1];
+    const angle = Math.atan2(direction[1], direction[0]);
+    let furthest = along(this.start);
+    for (const s of this.segments) {
+      furthest = Math.max(furthest, along(s.to));
+      if (s.kind === 'line') continue;
+      // An arc goes further than its ends only where it faces that way.
+      const turn = 2 * Math.PI;
+      const into = s.sweep > 0 ? angle - s.a0 : s.a0 - angle;
+      if (((into % turn) + turn) % turn <= Math.abs(s.sweep)) {
+        furthest = Math.max(furthest, along(s.centre) + s.r);
+      }
+    }
+    return furthest;
   }
 
   /** As a brepjs drawing, each arc through its midpoint. */

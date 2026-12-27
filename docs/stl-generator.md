@@ -24,6 +24,7 @@ The defaults are the parts as printed from this repo.
 | | Strap hole diameter (holes only) | 10–24 mm | 20 mm |
 | | Slit length (slits only) | 15–50 mm | 28 mm |
 | | Slit height (slits only) | 3–8 mm | 6 mm |
+| | Height above the rim | 0–185 mm | 0 mm |
 | | Bolt holes, registration pockets | On or off | On |
 | Pole tool holder | Pole diameter | 16–40 mm | 25.3 mm |
 | | Clip | Compliant or rigid | Compliant |
@@ -50,16 +51,20 @@ The defaults are the parts as printed from this repo.
 | | Hole diameter | 3–7 mm | 5.5 mm (M5) |
 | | Holes in the top (with the plate and a gap of 14 mm or more; always there without it) | On or off | On |
 | | Registration boss, bolt holes (with the plate) | On or off | Off |
+| One-piece stack | Accessory | Battery, pole tool, bladed tool or tie-down | Battery |
+| | Printed onto | Bladed tool holder, post or both | Bladed tool holder |
+| | The settings above of each part in the stack, but for bolt holes, registration and height above the rim | As above | As above |
 | All but the stack locator | Fit tolerance | 0–1 mm | 0.3 mm |
 
 - **The kit** shares its settings across its parts. The posts, side panels and corner panels are all built from the same extension, lean and groove width, so they always fit each other. The stack locator has nothing to change: the pockets in the keys take the fit.
 - **Fit tolerance** belongs to the printer, not the part, so changing it on one accessory changes it on the others too.
 - **The pole tool holder's compliant clip** grows with the pole and its bands. The snap sets how far round the bore the heads sit, so the opening is that much narrower than the pole. See [Compliant clip](pole-holder.md#compliant-clip).
-- **The pole tool holder bolted to a post** needs its height above the rim raised to at least the post's extension less 68.5 mm, so the clip clears the post's top. The page can't check this: the holder doesn't know the kit's settings. See [Bolting it to a post](pole-holder.md#bolting-it-to-a-post).
+- **The pole tool holder or tie-down block bolted to a post** needs its height above the rim raised to at least the post's extension less 68.5 mm, so the clip, or the strap holes, clear the post's top. The page can't check this: neither part knows the kit's settings. See the [pole tool holder](pole-holder.md#bolting-it-to-a-post) and the [tie-down block](tie-down-block.md#bolting-it-to-a-post).
 - **The pole tool holder's rolled edge**, on the rigid clip, starts where the bore ends, at the snap lip height, and is the wall plus the bulge across. See [Rolled leading edge](pole-holder.md#rolled-leading-edge).
 - **The bladed tool holder's bar** grows with its slot, keeping 8.35 mm of solid above and below it.
 - **The mounting plate without its plate** is a bracket on the rim: the bridge reaching out past it, with only the holes in its top.
 - **The tool battery holder's rails** match the battery maker's own wall mounts, so they follow the battery type rather than being set directly. EGO 56V is the only type so far: see [Battery types](tool-battery-holder.md#battery-types).
+- **The one-piece stack** on a post has its own extension, lean and groove width, which aren't shared with the kit's. Set them to match your kit. See [One-piece stack](one-piece-stack.md).
 - **Some combinations** of settings, each in range on its own, would leave a wall too thin to print, such as a big snap lip on a small pole. The part then refuses to build, and the page says which wall and by how much.
 
 ## How it works
@@ -82,7 +87,7 @@ Every parameter is a number, so a set of them goes in a URL as it is. A schema e
 | Toggle | 1 for on, 0 for off | A switch |
 | Choice | Numbered options, such as the tie-down block's `openings`: 0 for two holes, 1 or 2 for that many slits | A row of buttons |
 
-An entry's `group` puts it in a section of the form: Dimensions, Holes, Stacking or Fit. A `when` makes it apply only while another parameter has certain values, or lies in a range. The form then shows it only in that case, and the build and file name leave it out otherwise: the hole size only for holes, the slit size only for slits.
+An entry's `group` puts it in a section of the form: Dimensions, Holes, Stacking or Fit, or one for each part of a one-piece stack. A `when` makes it apply only while another parameter has certain values, or lies in a range, or under any one of a list of such conditions. The form then shows it only in that case, and the build and file name leave it out otherwise: the hole size only for holes, the slit size only for slits.
 
 `design` throws a `DesignError` for a combination it won't build (see `atLeast`), and the page shows that message in place of the part.
 
@@ -141,7 +146,7 @@ The page itself uses no UI framework or CSS library: plain TypeScript and CSS, w
   - It builds each part with each dimension at its minimum and at its maximum, and each toggle off and on, with everything else at its defaults.
   - It builds a choice with each of its options, a switch that other settings depend on both on and off, and a dimension they depend on at its minimum and its maximum, such as the mounting plate's gap. Under each, it sweeps every setting that applies the same way.
   - It verifies each build as `make verify` does. A `DesignError` at a limit counts as a failure too: it means the range is too wide.
-  - It's about 150 builds, a few minutes.
+  - It's about 500 builds, several at a time: a few minutes.
 
 The sweep doesn't try combinations of several settings at their limits. The `DesignError` checks in each `design` cover the walls those could thin. A combination the kernel itself can't build shows an error asking to nudge a value.
 

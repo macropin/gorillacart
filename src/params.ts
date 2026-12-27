@@ -28,10 +28,14 @@ interface CommonSpec {
   /**
    * Shown, and used, only while each named parameter has one of the listed
    * values, or lies in the given range: a hole's diameter only while the part
-   * has holes, holes over a gap only while the gap leaves room for a nut.
+   * has holes, holes over a gap only while the gap leaves room for a nut. A
+   * list of these applies while any one of them does.
    */
-  readonly when?: Readonly<Record<string, Condition>>;
+  readonly when?: Conditions | readonly Conditions[];
 }
+
+/** What each named parameter must be for another to apply. */
+export type Conditions = Readonly<Record<string, Condition>>;
 
 /** The values of another parameter under which one applies: a list, or a range. */
 export type Condition = readonly number[] | { readonly min?: number; readonly max?: number };
@@ -62,15 +66,23 @@ export interface ChoiceSpec extends CommonSpec {
 
 export type ParamSpec = DimensionSpec | ToggleSpec | ChoiceSpec;
 
+/** The sets of conditions a parameter applies under, any one of which will do. */
+export function casesOf(spec: ParamSpec): readonly Conditions[] {
+  const { when = {} } = spec;
+  return Array.isArray(when) ? when : [when as Conditions];
+}
+
 /** Whether a parameter applies, given the values of the others. */
 export function applies(spec: ParamSpec, values: Readonly<Record<string, number>>): boolean {
-  return Object.entries(spec.when ?? {}).every(([name, condition]) => {
-    const value = values[name];
-    if (value === undefined) return false;
-    if (Array.isArray(condition)) return condition.includes(value);
-    const { min = -Infinity, max = Infinity } = condition as { min?: number; max?: number };
-    return value >= min && value <= max;
-  });
+  return casesOf(spec).some((conditions) =>
+    Object.entries(conditions).every(([name, condition]) => {
+      const value = values[name];
+      if (value === undefined) return false;
+      if (Array.isArray(condition)) return condition.includes(value);
+      const { min = -Infinity, max = Infinity } = condition as { min?: number; max?: number };
+      return value >= min && value <= max;
+    }),
+  );
 }
 
 /** A part's parameters: the shape of its defaults, every value a number. */

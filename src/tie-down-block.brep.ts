@@ -18,8 +18,11 @@
  * upright, and needs no supports.
  *
  * The key carries the stacking bolt holes and registration pockets
- * (./stacking.ts), so the block can bolt to a side extension post instead, as a
- * strap point above the raised walls.
+ * (./stacking.ts), so the block can bolt to a side extension post instead, on
+ * the inside of it, in the cart with the load it holds down, as a strap point
+ * above the raised walls. The post stands right beside the key, so
+ * there the head needs a stand, `standHeight`, to lift its openings over the
+ * post's top. In a cutout it needs none: the head sits on the rim.
  *
  * Units and axes as in ./key.ts: Z up from the cutout floor at z = 0, centred
  * in X/Y, X across the rim, Y along it. The rim is at z = insertDepth.
@@ -57,6 +60,14 @@ export const defaults = {
   insertDepth: cart.cutoutDepth,
 
   /**
+   * Bar between the rim and the head: none, so the head rests on the rim. Bolted
+   * to a side extension post, the key starts `bolt.standOff` (5 mm) up the post,
+   * so the head clears the post's top once this is at least the extension less
+   * 68.5 mm: 81.5 for the default 150 mm post.
+   */
+  standHeight: 0,
+
+  /**
    * Head, seen from inside the cart: a trapezoid standing on the rim, longer
    * along the rim at the base than the key so it bears on the rim at both
    * ends of the cutout.
@@ -75,7 +86,7 @@ export const defaults = {
    */
   openings: OPENINGS.holes,
 
-  /** Centre of the holes, or of the slits, above the rim. */
+  /** Centre of the holes, or of the slits, above the bottom of the head. */
   openingHeight: 20,
 
   /** Strap holes. */
@@ -138,6 +149,14 @@ export const schema: Schema<Params> = {
     help: 'Room to feed the webbing through.',
     when: { openings: SLITS },
   },
+  standHeight: {
+    label: 'Height above the rim',
+    unit: 'mm',
+    min: 0,
+    max: 185,
+    step: 1,
+    help: "Bar between the rim and the head: 0 in a cutout. To bolt it inside a side extension post, at least the post's extension less 68.5 mm, so the holes clear the post's top.",
+  },
   ...keyStackingSchema,
   fitTolerance: fitToleranceSpec,
 };
@@ -157,7 +176,8 @@ export function design(params: Params = defaults) {
   const { keyStackingCuts, keyStackingDelta } = stacking(params.fitTolerance, stackingFeatures(params));
 
   const rim = params.insertDepth; // 63.5
-  const top = rim + params.headHeight; // 103.5
+  const base = rim + params.standHeight; // 63.5, on the rim
+  const top = base + params.headHeight; // 103.5
   const thickness = plug.x; // 19.2, flush with the key
 
   const holes = params.openings === OPENINGS.holes;
@@ -169,7 +189,7 @@ export function design(params: Params = defaults) {
   }
 
   const holeR = params.holeDiameter / 2;
-  const holeZ = rim + params.openingHeight;
+  const holeZ = base + params.openingHeight;
 
   const slitR = params.slitHeight / 2;
   const slitCount = params.openings === OPENINGS.twoSlits ? 2 : 1;
@@ -177,7 +197,7 @@ export function design(params: Params = defaults) {
   /** How far each slit's centre sits above or below `openingHeight`. */
   const slitOffset = slitCount === 2 ? (params.slitHeight + params.slitBar) / 2 : 0;
 
-  /** The slits' centres above the rim, from the bottom. */
+  /** The slits' centres above the head's bottom, from the lowest. */
   const slitHeights =
     slitCount === 2
       ? [params.openingHeight - slitOffset, params.openingHeight + slitOffset]
@@ -186,8 +206,8 @@ export function design(params: Params = defaults) {
   /**
    * Material left around the openings: between them, out to the sloping ends
    * (measured square to the slope, where it is thinnest), above, and below to
-   * the rim. `toEnd` measures from an end arc of radius `r` centred `y` along
-   * the rim and `z` above it.
+   * the head's bottom. `toEnd` measures from an end arc of radius `r` centred
+   * `y` along the rim and `z` above the head's bottom.
    */
   const slope = (params.headBase - params.headTop) / 2 / params.headHeight;
   const toEnd = (y: number, z: number, r: number) =>
@@ -218,8 +238,8 @@ export function design(params: Params = defaults) {
     // The head's profile on the YZ plane (u = Y, v = Z), extruded across the rim
     // from one broad face of the key to the other.
     const head = new Sketcher('YZ', -thickness / 2)
-      .movePointerTo([-params.headBase / 2, rim])
-      .lineTo([params.headBase / 2, rim])
+      .movePointerTo([-params.headBase / 2, base])
+      .lineTo([params.headBase / 2, base])
       .lineTo([params.headTop / 2, top])
       .customCorner(params.headCornerRadius)
       .lineTo([-params.headTop / 2, top])
@@ -227,7 +247,7 @@ export function design(params: Params = defaults) {
       .close()
       .extrude(thickness);
 
-    const block = single(unwrap(fuse(key(params.insertDepth, plug), single(head))));
+    const block = single(unwrap(fuse(key(base, plug), single(head))));
 
     const hole = (y: number) =>
       cylinder(holeR, thickness + 2 * OVER, {
@@ -252,18 +272,18 @@ export function design(params: Params = defaults) {
 
     const openings = holes
       ? [hole(-params.holeSpacing / 2), hole(params.holeSpacing / 2)]
-      : slitHeights.map((h) => slit(rim + h));
+      : slitHeights.map((h) => slit(base + h));
     let part = block;
     for (const opening of openings) part = single(unwrap(cut(part, opening)));
 
     if (params.edgeChamfer <= 0) return keyStackingCuts(part);
 
-    // Every edge on the two broad faces above the rim: the head's outline and the
-    // hole or slit mouths. The base of the head, where it meets the rim, is left
-    // square so it sits flat.
+    // Every edge on the two broad faces of the head: its outline and the hole or
+    // slit mouths. The base of the head, where it meets the rim, is left square
+    // so it sits flat.
     const onHeadFace = (edge: Edge) => {
       const [x, , z] = curvePointAt(edge, 0.5);
-      return Math.abs(Math.abs(x) - thickness / 2) < 1e-6 && z > rim + 1e-6;
+      return Math.abs(Math.abs(x) - thickness / 2) < 1e-6 && z > base + 1e-6;
     };
     const chamfered = single(
       unwrap(chamfer(part, edgeFinder().when(onHeadFace), params.edgeChamfer)),
@@ -275,7 +295,7 @@ export function design(params: Params = defaults) {
   // Declared intent — asserted by `brep verify --check`
   // -------------------------------------------------------------------------
 
-  // Key below the rim plus the head's profile across its thickness, less the
+  // Key up to the head plus the head's profile across its thickness, less the
   // strap holes or slits and the stacking features in the key. Each rounded top
   // corner trims r²·(tan(θ/2) − θ/2) from the trapezoid, θ being the turn at
   // that corner. A slit is a rectangle between its end centres plus a circle.
@@ -290,7 +310,7 @@ export function design(params: Params = defaults) {
 
   const expected = {
     volume:
-      keySectionArea(plug) * params.insertDepth +
+      keySectionArea(plug) * base +
       (profileArea - openingArea) * thickness +
       keyStackingDelta,
     bounds: {

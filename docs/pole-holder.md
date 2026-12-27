@@ -42,6 +42,8 @@ The clip is wider than the key, so bolted flat to a post it overhangs the post's
 
 The default 50 mm stand is for a cutout, so for a post, print a pair with the stand raised. Both clips overhang the key on both faces, so bolt the holder on outermost, with nothing outside it. To bolt it outside another accessory instead, its clip has to clear that accessory's top in the same way.
 
+Printed as one part with the post, as a [one-piece stack](one-piece-stack.md), it needs no bolts and no taller stand: the clip stands off the post instead of over it.
+
 ## Compliant clip
 
 ![The pole tool holder with the compliant clip: two hooks round the bore, each carried on a pair of curved bands with slots between them](../media/pole-holder.png)

@@ -17,7 +17,7 @@ SCENE   ?=
 SHOW    := $(or $(SCENE),$(SCENES))
 # Scenes whose accessories are too small to read on a whole-cart render. These
 # are framed on the accessories instead.
-CLOSEUPS := bladed-tool-holder mounting-plate pole-holder tie-down-block tool-battery-holder side-extensions-stacked
+CLOSEUPS := bladed-tool-holder mounting-plate one-piece-stack pole-holder tie-down-block tool-battery-holder side-extensions-stacked
 # Scenes drawn against a backdrop of their own, src/assemblies/backdrops/<scene>.brep.ts,
 # instead of the bare cart. Only what the scene adds to its backdrop is coloured.
 BACKDROPS := $(patsubst src/assemblies/backdrops/%.brep.ts,%,$(wildcard src/assemblies/backdrops/*.brep.ts))

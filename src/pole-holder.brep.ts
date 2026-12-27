@@ -30,7 +30,6 @@ import {
   curvePointAt,
   cut,
   cylinder,
-  draw,
   edgeFinder,
   fuse,
   unwrap,
@@ -246,6 +245,8 @@ interface Built {
   opening: number;
   /** The rigid clip's flat lip either side of the opening. */
   lipWidth?: number;
+  /** The clip's outline, end on, with z = 0 on the bar's top face. */
+  outline: Outline;
 }
 
 /**
@@ -321,20 +322,18 @@ function clipDesign(params: Params): Built {
 
   atLeast('The flat lip either side of the opening', lipWidth, 2 * params.edgeChamfer);
 
+  /** The clip's outer profile, cut flat across the top. The bore is cut from it later. */
+  const outline = new Outline([-halfBase, 0])
+    .lineTo([halfBase, 0])
+    .lineTo(tangent)
+    .arcTo([0, centreZ], [outerAtCut, cutZ], 'ccw')
+    .lineTo([-outerAtCut, cutZ])
+    .arcTo([0, centreZ], [-tangent[0], tangent[1]], 'ccw')
+    .close();
+
   function model(): ValidSolid {
     const bar = key(height, plug);
-
-    // The clip's outer profile in XZ, already cut flat across the top. Each arc is
-    // pinned by a point on the circle level with its centre, which lies between
-    // the tangent point and the cut on either side.
-    const profile = draw([-halfBase, 0])
-      .lineTo([halfBase, 0])
-      .lineTo(tangent)
-      .threePointsArcTo([outerAtCut, cutZ], [outerR, centreZ])
-      .lineTo([-outerAtCut, cutZ])
-      .threePointsArcTo([-tangent[0], tangent[1]], [-outerR, centreZ])
-      .close()
-      .translate(0, height);
+    const profile = outline.drawing().translate(0, height);
 
     // The XZ plane's normal is -Y, so start the sketch at +Y and extrude back
     // across the full length.
@@ -427,7 +426,7 @@ function clipDesign(params: Params): Built {
     tolerancePct: 0.1,
   };
 
-  return { model, expected, opening, lipWidth };
+  return { model, expected, opening, lipWidth, outline };
 }
 
 /**
@@ -595,7 +594,7 @@ function rolledDesign(
   /** Between the rolls, level with their centres. */
   const opening = 2 * (roll[0] - rollR);
 
-  return { model, expected, opening };
+  return { model, expected, opening, outline };
 }
 
 /** Area common to two circles of radius `r1` and `r2`, their centres `d` apart. */
@@ -678,7 +677,7 @@ function compliantDesign(params: Params, height: number, boreR: number): Built {
     tolerancePct: 0.1,
   };
 
-  return { model, expected, opening: flex.opening };
+  return { model, expected, opening: flex.opening, outline: flex.outline };
 }
 
 const standard = design();

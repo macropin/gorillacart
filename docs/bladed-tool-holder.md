@@ -22,7 +22,7 @@ Print it standing, as it sits in the cart, on the bottom of the key. The top of 
 
 Drop the key into any cutout. Slide the blade through the slot along the rim, cutting edge down. Friction holds it in place. The chamfered slot mouths guide the blade in from either end.
 
-With the side extension kit fitted, bolt the key to the outside of a post instead, through the two holes in it: see [Stacking accessories](side-extension-kit.md#stacking-accessories).
+With the side extension kit fitted, bolt the key to the outside of a post instead, through the two holes in it: see [Stacking accessories](side-extension-kit.md#stacking-accessories). Or print it as one part with a post, or with another accessory on its outside face, with no bolts: see [One-piece stack](one-piece-stack.md).
 
 ## Dimensions
 

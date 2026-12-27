@@ -16,10 +16,12 @@
 
 import './ts-hooks.mjs';
 
-import { execFileSync } from 'node:child_process';
+import { execFile } from 'node:child_process';
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { availableParallelism } from 'node:os';
 import { basename, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
+import { promisify } from 'node:util';
 
 const OUT = resolve('out/sweep');
 const only = process.argv.slice(2);
@@ -31,7 +33,7 @@ const parts = readdirSync('src')
 rmSync(OUT, { recursive: true, force: true });
 mkdirSync(OUT, { recursive: true });
 
-const { applies } = await import(pathToFileURL(resolve('src/params.ts')).href);
+const { applies, casesOf } = await import(pathToFileURL(resolve('src/params.ts')).href);
 
 const cases = [];
 for (const part of parts) {
@@ -40,7 +42,7 @@ for (const part of parts) {
 
   // Every combination of the choices' options, and of the values of toggles
   // other parameters depend on: just {} for a part with none.
-  const dependedOn = new Set(schema.flatMap(([, s]) => Object.keys(s.when ?? {})));
+  const dependedOn = new Set(schema.flatMap(([, s]) => casesOf(s).flatMap(Object.keys)));
   const optionsOf = (spec) =>
     spec.kind === 'choice' ? spec.options.map((o) => o.value) : [spec.min, spec.max];
   const contextNames = schema
@@ -88,22 +90,30 @@ function add(part, overrides) {
   cases.push({ label, file });
 }
 
-console.log(`sweep: ${cases.length} builds across ${parts.length} parts`);
+// Each build is a process of its own, so run a few side by side: half the
+// machine's cores, since each keeps more than one busy.
+const WORKERS = Math.max(1, Math.floor(availableParallelism() / 2));
 
+console.log(`sweep: ${cases.length} builds across ${parts.length} parts, ${WORKERS} at a time`);
+
+const run = promisify(execFile);
 let failed = 0;
-for (const c of cases) {
-  const report = `${c.file.slice(0, -'.brep.ts'.length)}.json`;
-  const { label } = c;
-  try {
-    execFileSync('npx', ['brep', 'verify', c.file, '--check', '--json', report], {
-      stdio: ['ignore', 'ignore', 'ignore'],
-    });
-    console.log(`  ok    ${label}`);
-  } catch {
-    failed++;
-    console.log(`  FAIL  ${label}\n        ${why(report)}`);
-  }
-}
+const queue = cases.values();
+await Promise.all(
+  Array.from({ length: WORKERS }, async () => {
+    // The workers share one iterator, so each takes the next case still waiting.
+    for (const { label, file } of queue) {
+      const report = `${file.slice(0, -'.brep.ts'.length)}.json`;
+      try {
+        await run('npx', ['brep', 'verify', file, '--check', '--json', report], { maxBuffer: 2 ** 26 });
+        console.log(`  ok    ${label}`);
+      } catch {
+        failed++;
+        console.log(`  FAIL  ${label}\n        ${why(report)}`);
+      }
+    }
+  }),
+);
 
 /** The failed assertions and errors in a verify report, in a line. */
 function why(report) {

@@ -4,6 +4,7 @@
 
 import bladedImage from '../../media/bladed-tool-holder-assembled.png';
 import plateImage from '../../media/mounting-plate-assembled.png';
+import stackImage from '../../media/one-piece-stack-assembled.png';
 import poleImage from '../../media/pole-holder-assembled.png';
 import kitImage from '../../media/side-extensions-assembled.png';
 import tieDownImage from '../../media/tie-down-block-assembled.png';
@@ -83,6 +84,14 @@ export const accessories: AccessoryInfo[] = [
     doc: 'mounting-plate',
     image: plateImage,
     parts: [{ id: 'mounting-plate', title: 'Mounting plate', count: 'One per cutout: two or more to carry a sheet' }],
+  },
+  {
+    id: 'one-piece-stack',
+    title: 'One-piece stack',
+    summary: 'An accessory printed onto the bladed tool holder, a side extension post, or both. No bolts.',
+    doc: 'one-piece-stack',
+    image: stackImage,
+    parts: [{ id: 'one-piece-stack', title: 'One-piece stack', count: 'Print 1, or 2 the same to carry a pole' }],
   },
 ];
 

@@ -32,7 +32,7 @@ Like the wall mounts it follows, the holder keeps the battery on by gravity alon
 
 The first time you fit it, check that the bottom of the battery clears the rim. See [Where the battery hangs](#where-the-battery-hangs).
 
-With the side extension kit fitted, bolt the key to the outside of a post instead, rails out, through the two holes in it. It goes outermost in a stack. See [Stacking accessories](side-extension-kit.md#stacking-accessories).
+With the side extension kit fitted, bolt the key to the outside of a post instead, rails out, through the two holes in it. It goes outermost in a stack. See [Stacking accessories](side-extension-kit.md#stacking-accessories). Or print it as one part with a post or the bladed tool holder, with no bolts: see [One-piece stack](one-piece-stack.md).
 
 ## Dimensions
 
